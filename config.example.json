@@ -1,0 +1,164 @@
+{
+  "cities": [
+    "Shanghai",
+    "Shenzhen"
+  ],
+  "lookback_days": 14,
+  "long_open_days": 180,
+  "retention_days": 240,
+  "output_dir": "output",
+  "log_dir": "logs",
+  "source_workers": 8,
+  "resume": {
+    "enabled": true,
+    "text_path": "resume/resume.txt",
+    "source_path": "resume/resume.docx"
+  },
+  "llm": {
+    "enabled": false,
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "workers": 8,
+    "timeout": 180,
+    "total_deadline": 1200,
+    "max_judgments": 120,
+    "api_key_env": "JOBSEEKER_LLM_API_KEY",
+    "api_key_file": "secrets.json"
+  },
+  "notify": {
+    "enabled": false,
+    "email_enabled": false
+  },
+  "sources": {
+    "ti": {
+      "enabled": true
+    },
+    "apple": {
+      "enabled": true
+    },
+    "google": {
+      "enabled": true
+    },
+    "nvidia": {
+      "enabled": true
+    },
+    "meta": {
+      "enabled": true
+    },
+    "amazon": {
+      "enabled": true
+    },
+    "pmi": {
+      "enabled": true
+    },
+    "keysight": {
+      "enabled": true
+    },
+    "garmin": {
+      "enabled": true
+    },
+    "suunto": {
+      "enabled": true
+    },
+    "asml": {
+      "enabled": true
+    },
+    "qualcomm": {
+      "enabled": true
+    },
+    "harman": {
+      "enabled": true
+    },
+    "microsoft": {
+      "enabled": true
+    },
+    "hp": {
+      "enabled": true
+    },
+    "plexus": {
+      "enabled": true
+    },
+    "bosch": {
+      "enabled": true
+    },
+    "westerndigital": {
+      "enabled": true
+    },
+    "teradyne": {
+      "enabled": true
+    },
+    "celestica": {
+      "enabled": true
+    },
+    "dell": {
+      "enabled": true
+    },
+    "zebra": {
+      "enabled": true
+    },
+    "sanmina": {
+      "enabled": true
+    },
+    "siemens": {
+      "enabled": true
+    },
+    "nokia": {
+      "enabled": true
+    },
+    "dyson": {
+      "enabled": true
+    },
+    "seagate": {
+      "enabled": true
+    },
+    "logitech": {
+      "enabled": true
+    },
+    "bose": {
+      "enabled": true
+    },
+    "sonos": {
+      "enabled": true
+    },
+    "signify": {
+      "enabled": true
+    },
+    "jabil": {
+      "enabled": true
+    },
+    "flex": {
+      "enabled": true
+    },
+    "te": {
+      "enabled": true
+    },
+    "emerson": {
+      "enabled": true
+    },
+    "shure": {
+      "enabled": true
+    },
+    "wsaudiology": {
+      "enabled": true
+    },
+    "philips": {
+      "enabled": true
+    },
+    "bissell": {
+      "enabled": true
+    },
+    "intel": {
+      "enabled": true
+    },
+    "ericsson": {
+      "enabled": true
+    },
+    "abb": {
+      "enabled": true
+    },
+    "airbus": {
+      "enabled": true
+    }
+  },
+  "preferences": {}
+}

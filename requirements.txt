@@ -1,0 +1,4 @@
+# The scanner itself uses only the Python standard library.
+# openpyxl is required solely for the Excel report (output/jobs.xlsx);
+# without it the run still succeeds and writes output/jobs.html.
+openpyxl>=3.0

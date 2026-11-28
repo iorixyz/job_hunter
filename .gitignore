@@ -1,0 +1,39 @@
+# Local settings, credentials, and authentication
+/config.json
+/secrets*.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.auth/
+.codex/
+.aws/
+# Private inputs and generated data
+/resume/*
+!/resume/README.txt
+/output/
+/logs/
+/research/
+/backups/
+*.doc
+*.docx
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.zip
+# Local dependencies and builds
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
