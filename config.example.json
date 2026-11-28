@@ -160,5 +160,10 @@
       "enabled": true
     }
   },
-  "preferences": {}
+  "preferences": {},
+  "updates": {
+    "check_on_startup": true,
+    "timeout": 8,
+    "remote": "origin"
+  }
 }

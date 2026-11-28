@@ -47,6 +47,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--list", action="store_true", help="列出当前已存储的岗位后退出")
     parser.add_argument("--top", type=int, metavar="N",
                         help="按简历匹配度列出前 N 个岗位后退出")
+    parser.add_argument("--check-updates", action="store_true", help="手动检查 Git 远端更新并提示")
+    parser.add_argument("--no-update-check", action="store_true", help="本次不进行启动升级检查")
     return parser
 
 
@@ -122,6 +124,14 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.offline and not args.rescore:
         parser.error("--offline 需与 --rescore 一起使用")
+    if args.check_updates:
+        from update_check import main as check_updates
+        project = os.path.dirname(os.path.abspath(__file__))
+        repo = project if os.path.exists(os.path.join(project, '.git')) else os.path.join(project, 'release')
+        return check_updates(['--repo-dir', repo])
+    if not args.no_update_check and not args.offline:
+        from update_check import launch_on_startup
+        launch_on_startup(os.path.dirname(os.path.abspath(__file__)), args.config)
     config = load_config(args.config)
     if args.offline:
         config.llm.enabled = False
