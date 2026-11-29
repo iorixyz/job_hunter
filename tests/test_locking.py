@@ -35,6 +35,8 @@ class TestScanLock(unittest.TestCase):
         try:
             self.assertTrue(os.path.exists(self.path))
             with open(self.path, encoding="utf-8") as fh:
+                if sys.platform == "win32":
+                    fh.seek(1)  # byte zero is mandatory-locked on Windows
                 self.assertIn(f"pid={os.getpid()}", fh.read())
         finally:
             lock.release()

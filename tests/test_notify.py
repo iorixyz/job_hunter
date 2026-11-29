@@ -82,7 +82,8 @@ class TestNotify(unittest.TestCase):
 
     def test_macos_invocation_is_well_formed(self):
         completed = subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr="")
-        with mock.patch("jobseeker.notify.subprocess.run", return_value=completed) as run:
+        with mock.patch("jobseeker.notify.sys.platform", "darwin"), \
+             mock.patch("jobseeker.notify.subprocess.run", return_value=completed) as run:
             result = notify([job("1", 91, "A")], config=NotifyConfig(email_enabled=False))
         self.assertEqual(result["desktop"], "sent")
         argv = run.call_args[0][0]

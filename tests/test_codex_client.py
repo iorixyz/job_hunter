@@ -79,6 +79,7 @@ class CodexClientTests(unittest.TestCase):
 
     def test_timeout_kills_process_group(self):
         c=self.client();c._checked=True;c._ready=True
+        killed=[]
         class Process:
             pid=4321
             def __init__(self,*args,**kw):self.first=True
@@ -87,10 +88,11 @@ class CodexClientTests(unittest.TestCase):
                     self.first=False
                     raise subprocess.TimeoutExpired('codex',1)
                 return '',''
-            def kill(self):pass
-        with patch('jobseeker.codex_client.subprocess.Popen',Process), patch('jobseeker.codex_client.os.killpg') as kill:
+            def kill(self):killed.append(True)
+        with patch('jobseeker.codex_client.subprocess.Popen',Process), patch('jobseeker.codex_client.os.killpg',create=True) as kill:
             with self.assertRaises(subprocess.TimeoutExpired):c._call_openai('input')
         if os.name!='nt':kill.assert_called_once()
+        else:self.assertEqual(killed,[True])
 
     def test_reasoning_change_invalidates_cache(self):
         c=self.client();before=c.cache_context

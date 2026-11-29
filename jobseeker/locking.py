@@ -92,7 +92,10 @@ class ScanLock:
         try:
             os.lseek(fd, 0, os.SEEK_SET)
             os.ftruncate(fd, 0)
-            os.write(fd, f"pid={os.getpid()} started={_now()}\n".encode("utf-8"))
+            # Windows byte-range locks prohibit reading byte zero through a
+            # second handle, including in this process. Keep diagnostics after
+            # that byte so a contending process can still report the holder.
+            os.write(fd, f"\npid={os.getpid()} started={_now()}\n".encode("utf-8"))
             os.fsync(fd)
         except OSError:
             # Diagnostics are best-effort; never fail the scan over them.
@@ -102,7 +105,7 @@ class ScanLock:
     @staticmethod
     def _read_holder(fd: int) -> Optional[str]:
         try:
-            os.lseek(fd, 0, os.SEEK_SET)
+            os.lseek(fd, 1 if sys.platform == "win32" else 0, os.SEEK_SET)
             data = os.read(fd, 256).decode("utf-8", "replace").strip()
             return data or None
         except OSError:

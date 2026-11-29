@@ -28,4 +28,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Test batch launcher
         shell: cmd
-        run: run.bat --no-update-check --list
+        run: |
+          python -m venv .venv --system-site-packages
+          run.bat --no-update-check --list
+      - name: Test live version check without GUI
+        run: python update_check.py --no-popup --json --timeout 20
