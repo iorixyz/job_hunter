@@ -130,7 +130,13 @@ end run'''
             open_page = proc.stdout.strip() == '查看更新'
         elif sys.platform == 'win32':
             import ctypes
-            open_page = ctypes.windll.user32.MessageBoxW(None, message + question, title, 0x24) == 6
+            message_box = ctypes.windll.user32.MessageBoxW
+            message_box.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint]
+            message_box.restype = ctypes.c_int
+            answer = message_box(None, message + question, title, 0x04 | 0x40 | 0x10000)
+            if answer == 0:
+                return False
+            open_page = answer == 6
         else:
             import tkinter as tk
             from tkinter import messagebox
@@ -217,7 +223,12 @@ def main(argv=None):
     parser.add_argument('--no-popup', action='store_true')
     parser.add_argument('--json', action='store_true')
     parser.add_argument('--startup', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--demo', action='store_true', help='离线演示升级弹窗，不检查或执行升级')
     args = parser.parse_args(argv)
+    if args.demo:
+        result = Result('behind', 'demo-local', 'demo-remote', 0, 1, False,
+                        '演示（非真实版本）', '', '')
+        return 0 if show_popup(result, '升级弹窗演示（不会执行升级）') else 1
     try:
         result = check(args.repo_dir, args.remote, args.branch, args.timeout)
     except (CheckError, ValueError, OSError) as exc:

@@ -11,3 +11,9 @@
 如需计划任务，在 PowerShell 中运行 `scripts/install_schedule.ps1`；卸载使用 `scripts/uninstall_schedule.ps1`。
 
 本地配置、认证、简历和生成数据都应留在本机。其他使用说明见 [README](README.md)。
+
+## 升级提示检查
+
+在项目目录运行 `python update_check.py --demo` 可离线演示 Windows 原生弹窗；演示不会检查或执行升级。
+真实检查使用 `run.bat --check-updates`。如果版本一致，只显示当前版本信息，不弹出升级框。
+启动 `run.bat` 会后台检查；需要本机已安装 Git。代码升级仍由用户确认后执行 `git pull --ff-only`。
